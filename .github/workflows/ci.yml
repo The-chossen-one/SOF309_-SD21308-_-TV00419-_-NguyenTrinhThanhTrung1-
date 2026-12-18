@@ -1,0 +1,108 @@
+name: SOF309 Automated Tests CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testng-smoke:
+    name: TestNG Smoke Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run TestNG Smoke Group
+        run: mvn test -Ptestng -Dgroups=smoke
+      - name: Upload Smoke Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-smoke-reports
+          path: target/surefire-reports/
+
+  junit-tests:
+    name: JUnit 5 Service Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run JUnit 5 Suite
+        run: mvn test -Pjunit
+      - name: Upload JUnit Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-surefire-reports
+          path: target/surefire-reports/
+
+  testng-full:
+    name: TestNG Full Servlet Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run TestNG Full Suite
+        run: mvn test -Ptestng
+      - name: Upload TestNG Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-full-reports
+          path: target/surefire-reports/
+
+  selenium-e2e:
+    name: Selenium POM E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compile and Start AppServer
+        run: |
+          mvn -B test-compile
+          mvn -B exec:java > appserver.log 2>&1 &
+          echo $! > appserver.pid
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8080/login > /dev/null; then
+              echo "AppServer is up"
+              break
+            fi
+            sleep 1
+          done
+      - name: Run Selenium Headless Tests
+        run: mvn -B test -Pselenium -Dheadless=true
+      - name: Stop AppServer
+        if: always()
+        run: |
+          if [ -f appserver.pid ]; then
+            kill "$(cat appserver.pid)" || true
+          fi
+      - name: Upload Selenium Reports and Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-reports
+          path: |
+            target/surefire-reports/
+            target/selenium-reports/
