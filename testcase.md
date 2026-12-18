@@ -45,7 +45,7 @@
 ---
 
 ## 4. Selenium POM Test Cases (`login.jsp`, `register.jsp`, `bikes.jsp`) — 8 TC
-> **Ghi chú môi trường cục bộ:** Toàn bộ 8 test case Selenium đã biên dịch thành công (`javac release 17`), nhưng trên Windows 11 hiện tại bị chính sách **Windows Application Control** (`error=4551`) chặn `chromedriver.exe` chưa ký số. Chạy trên GitHub Actions hoặc với `msedgedriver.exe` đã ký số của Microsoft (`-Dbrowser=edge -Dwebdriver.edge.driver=...`) sẽ chạy đầy đủ trình duyệt, Screenshot và Extent Report.
+> **Ghi chú môi trường cục bộ:** Toàn bộ 8 test case Selenium đã biên dịch thành công (`javac release 17`), nhưng trên Windows 11 hiện tại bị chính sách **Windows Application Control** (`error=4551`) chặn `chromedriver.exe` chưa ký số. Chạy trên GitHub Actions (`.github/workflows/ci.yml`) hoặc với `msedgedriver.exe` đã ký số của Microsoft (`-Dbrowser=edge -Dwebdriver.edge.driver=...`) sẽ chạy đầy đủ trình duyệt, Screenshot và Extent Report.
 
 | ID | Chức năng | Tác dụng | Trạng thái |
 | :--- | :--- | :--- | :--- |
