@@ -1,0 +1,6 @@
+id,code,name,hourlyRate,batteryLevel,station
+1,BK-001,VinFast Evo200 Lite,45000,92,Trạm Cổng Chính
+2,BK-002,Yadea Odora S,40000,85,Trạm Ký Túc Xá
+3,BK-003,Dat Bike Weaver++,75000,78,Trạm Thư Viện
+4,BK-004,Pega NewTech Pro,55000,64,Trạm Nhà Xe B
+5,BK-005,Xe Đạp Điện Mini X1,30000,0,Trạm Sạc Trung Tâm

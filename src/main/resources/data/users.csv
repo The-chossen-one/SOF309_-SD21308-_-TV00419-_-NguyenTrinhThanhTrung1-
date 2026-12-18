@@ -1,0 +1,4 @@
+id,username,email,password,role,active
+1,admin,admin@evbike.vn,Admin123,ADMIN,true
+2,staff,staff@evbike.vn,Staff123,USER,true
+3,locked,locked@evbike.vn,Locked123,USER,false
